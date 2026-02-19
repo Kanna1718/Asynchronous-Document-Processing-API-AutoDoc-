@@ -64,14 +64,27 @@ Describes itself as: "The project that will carry your resume." 😉
     python -m app.db.create
     ```
 
-### Running the Application
+### Running with Docker (Recommended) 🐳
+
+The easiest way to run the application is with Docker Compose. This starts the API, Celery Worker, Redis, and PostgreSQL (with pgvector) in one go.
+
+1.  **Build and Run**
+    ```bash
+    docker-compose up --build
+    ```
+
+2.  That's it! The API will be available at `http://localhost:8000`.
+
+---
+
+### Manual Installation (Local Dev)
 
 1.  **Start Redis**
     ```bash
     redis-server
     ```
 
-2.  **Start Celery Worker** (Handles OCR & AI tasks)
+2.  **Start Celery Worker**
     ```bash
     celery -A app.tasks.celery_app worker --loglevel=info
     ```
